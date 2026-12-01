@@ -1,0 +1,81 @@
+[
+  {
+    "tool": "sionna_status",
+    "description": "Verify Sionna is available before starting",
+    "input": {}
+  },
+  {
+    "tool": "load_scene",
+    "description": "Load the built-in Etoile street scene at 3.5 GHz",
+    "input": {
+      "scene_path": "builtin:etoile",
+      "scene_id": "urban_demo",
+      "carrier_frequency_hz": 3500000000
+    }
+  },
+  {
+    "tool": "set_antenna_array",
+    "description": "Configure 2x2 isotropic TX array",
+    "input": {
+      "scene_id": "urban_demo",
+      "target": "tx",
+      "num_rows": 2,
+      "num_cols": 2,
+      "pattern": "iso",
+      "polarization": "V"
+    }
+  },
+  {
+    "tool": "add_transmitter",
+    "description": "Place base station TX at rooftop position",
+    "input": {
+      "scene_id": "urban_demo",
+      "tx_id": "bs_tx",
+      "position": [0, 0, 30],
+      "orientation": [0, 0, 0],
+      "power_dbm": 23
+    }
+  },
+  {
+    "tool": "add_receiver",
+    "description": "Place UE receiver at street level",
+    "input": {
+      "scene_id": "urban_demo",
+      "rx_id": "ue_rx",
+      "position": [50, 0, 1.5],
+      "orientation": [0, 0, 0]
+    }
+  },
+  {
+    "tool": "compute_paths",
+    "description": "Run ray tracing with up to 3 reflections",
+    "input": {
+      "scene_id": "urban_demo",
+      "tx_ids": ["bs_tx"],
+      "rx_ids": ["ue_rx"],
+      "max_depth": 3,
+      "los": true,
+      "reflection": true,
+      "diffraction": false,
+      "max_runtime_seconds": 120,
+      "seed": 42
+    }
+  },
+  {
+    "tool": "extract_csi_tool",
+    "description": "Extract CSI with 128 subcarriers over 100 MHz bandwidth",
+    "input": {
+      "job_id": "{{job_id from previous step}}",
+      "num_subcarriers": 128,
+      "bandwidth_hz": 100000000,
+      "format": "complex"
+    }
+  },
+  {
+    "tool": "get_artifact",
+    "description": "Retrieve the saved CSI artifact",
+    "input": {
+      "uri": "{{artifact_uri from previous step}}"
+    }
+  }
+]

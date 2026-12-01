@@ -1,0 +1,29 @@
+name: Bug report
+description: A tool returned an error or a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: call
+    attributes:
+      label: Tool call
+      description: Tool name and arguments (JSON), and what the agent was asked to do.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What it returned
+      description: The JSON result. For INTERNAL_ERROR, the contents of the file named in log_file.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of the sionna_status tool, OS, GPU, MCP client.
+    validations:
+      required: true

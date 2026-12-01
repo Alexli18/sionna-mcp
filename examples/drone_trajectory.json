@@ -1,0 +1,72 @@
+[
+  {
+    "tool": "load_scene",
+    "description": "Load scene for drone coverage survey",
+    "input": {
+      "scene_path": "builtin:etoile",
+      "scene_id": "drone_scene",
+      "carrier_frequency_hz": 5800000000
+    }
+  },
+  {
+    "tool": "add_transmitter",
+    "description": "Ground BS transmitter",
+    "input": {
+      "scene_id": "drone_scene",
+      "tx_id": "ground_tx",
+      "position": [0, 0, 10],
+      "orientation": [0, 0, 0],
+      "power_dbm": 30
+    }
+  },
+  {
+    "tool": "add_drone_receiver",
+    "description": "Add drone with velocity metadata",
+    "input": {
+      "scene_id": "drone_scene",
+      "drone_id": "drone0",
+      "position": [0, 0, 50],
+      "orientation": [0, 0, 0],
+      "velocity": [5, 0, 0],
+      "antenna_offset": [0, 0, -0.1]
+    }
+  },
+  {
+    "tool": "run_trajectory",
+    "description": "Fly drone along 10-point linear path, collect CSI with micro-Doppler from spinning propellers",
+    "input": {
+      "scene_id": "drone_scene",
+      "tx_ids": ["ground_tx"],
+      "drone_id": "drone0",
+      "positions": [
+        [0, 0, 50], [10, 0, 50], [20, 0, 50], [30, 0, 50], [40, 0, 50],
+        [50, 0, 50], [60, 0, 50], [70, 0, 50], [80, 0, 50], [90, 0, 50]
+      ],
+      "orientation_mode": "velocity_aligned",
+      "extract": ["csi"],
+      "num_subcarriers": 128,
+      "bandwidth_hz": 200000000,
+      "max_depth": 3,
+      "max_runtime_seconds": 120,
+      "propeller_rpm": 6000,
+      "num_blades": 2,
+      "propeller_ids": ["drone0_prop_fl", "drone0_prop_fr", "drone0_prop_rl", "drone0_prop_rr"],
+      "trajectory_dt_s": 0.01
+    }
+  },
+  {
+    "tool": "export_dataset",
+    "description": "Bundle all trajectory samples into a single NPZ file",
+    "input": {
+      "dataset_id": "{{dataset_id from previous step}}",
+      "format": "npz"
+    }
+  },
+  {
+    "tool": "get_artifact",
+    "description": "Retrieve the exported NPZ dataset",
+    "input": {
+      "uri": "{{export_uri from previous step}}"
+    }
+  }
+]

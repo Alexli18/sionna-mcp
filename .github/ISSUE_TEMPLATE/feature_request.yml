@@ -1,0 +1,15 @@
+name: Feature request
+description: A new tool or an option for an existing one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want the agent to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: sionna
+    attributes:
+      label: Sionna side
+      description: The Sionna RT API this would use, if you know it.
