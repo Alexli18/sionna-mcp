@@ -45,7 +45,7 @@ load_scene → add_transmitter → add_drone_receiver → run_trajectory → exp
 pip install sionna-mcp
 ```
 
-This also installs Sionna and its dependencies (PyTorch, Mitsuba, Dr.Jit), a few GB on a fresh environment.
+This also installs Sionna with PyTorch, Mitsuba and Dr.Jit, so the first install is large.
 
 From a checkout, for development:
 
