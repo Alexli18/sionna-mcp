@@ -1,6 +1,7 @@
 # sionna-mcp
 
 [![CI](https://github.com/Alexli18/sionna-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexli18/sionna-mcp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/sionna-mcp.svg)](https://pypi.org/project/sionna-mcp/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 An [MCP](https://modelcontextprotocol.io) server that lets AI agents (Claude Code, Claude Desktop, Cursor, any MCP
@@ -41,10 +42,12 @@ load_scene → add_transmitter → add_drone_receiver → run_trajectory → exp
 ## Install
 
 ```bash
-pip install "git+https://github.com/Alexli18/sionna-mcp"
+pip install sionna-mcp
 ```
 
-or from a checkout, for development:
+This also installs Sionna and its dependencies (PyTorch, Mitsuba, Dr.Jit), a few GB on a fresh environment.
+
+From a checkout, for development:
 
 ```bash
 git clone https://github.com/Alexli18/sionna-mcp
