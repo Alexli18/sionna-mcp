@@ -34,3 +34,9 @@ python scripts/gen_tool_docs.py   # if you changed a tool's arguments or docstri
 
 Include the tool call (name and arguments), the JSON it returned, the `sionna_status` output, and, for an
 `INTERNAL_ERROR`, the file named in `log_file`.
+
+## Releasing (maintainers)
+
+1. Set `version` in `pyproject.toml`, move the "Unreleased" notes in `CHANGELOG.md` under that version.
+2. Merge to `main`, then publish a GitHub release with the tag `vX.Y.Z`. The `Release` workflow checks that the tag
+   matches the version, builds, and publishes to PyPI.
